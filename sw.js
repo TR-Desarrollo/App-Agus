@@ -1,29 +1,35 @@
-const CACHE_NAME = 'app-agus-v1';
+const CACHE_NAME = 'app-agus-v2';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/script.js',
-  '/LogoCaballo.jpg',
-  '/manifest.json',
-  '/Presupuesto/presupuesto.html',
-  '/Presupuesto/presupuesto.css',
-  '/Presupuesto/presupuesto.js'
+  './',
+  './index.html',
+  './404.html',
+  './styles.css',
+  './script.js',
+  './LogoCaballo.jpg',
+  './manifest.json',
+  './Presupuesto/presupuesto.html',
+  './Presupuesto/presupuesto.css',
+  './Presupuesto/presupuesto.js'
 ];
 
 // Instalación del Service Worker
 self.addEventListener('install', (event) => {
+  console.log('Service Worker instalando...');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
-        console.log('Cache abierto');
+        console.log('Cache abierto:', CACHE_NAME);
         return cache.addAll(urlsToCache);
+      })
+      .catch((error) => {
+        console.error('Error al cachear archivos:', error);
       })
   );
 });
 
 // Activación del Service Worker
 self.addEventListener('activate', (event) => {
+  console.log('Service Worker activando...');
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
@@ -40,11 +46,24 @@ self.addEventListener('activate', (event) => {
 
 // Interceptar peticiones de red
 self.addEventListener('fetch', (event) => {
+  // Solo interceptar peticiones GET
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
+  // Evitar interceptar peticiones a APIs externas
+  if (event.request.url.includes('cdnjs.cloudflare.com') || 
+      event.request.url.includes('fonts.googleapis.com') ||
+      event.request.url.includes('github.com')) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
         // Retornar desde cache si está disponible
         if (response) {
+          console.log('Sirviendo desde cache:', event.request.url);
           return response;
         }
         
@@ -56,20 +75,33 @@ self.addEventListener('fetch', (event) => {
               return response;
             }
 
-            // Clonar la respuesta para poder almacenarla en cache
-            const responseToCache = response.clone();
+            // Solo cachear archivos locales
+            if (event.request.url.startsWith(self.location.origin) || 
+                event.request.url.startsWith('./') ||
+                event.request.url.startsWith('http://localhost')) {
+              
+              // Clonar la respuesta para poder almacenarla en cache
+              const responseToCache = response.clone();
 
-            caches.open(CACHE_NAME)
-              .then((cache) => {
-                cache.put(event.request, responseToCache);
-              });
+              caches.open(CACHE_NAME)
+                .then((cache) => {
+                  cache.put(event.request, responseToCache);
+                  console.log('Archivo cacheado:', event.request.url);
+                })
+                .catch((error) => {
+                  console.error('Error al cachear:', error);
+                });
+            }
 
             return response;
           })
-          .catch(() => {
-            // Si falla la red, mostrar página offline
+          .catch((error) => {
+            console.error('Error en fetch:', error);
+            
+            // Si falla la red, mostrar página offline solo para documentos
             if (event.request.destination === 'document') {
-              return caches.match('/index.html');
+              console.log('Redirigiendo a página offline');
+              return caches.match('./index.html');
             }
           });
       })

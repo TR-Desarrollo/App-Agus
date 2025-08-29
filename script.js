@@ -21,44 +21,120 @@ function openSection(section) {
 
 // Event listener para el botón de instalación
 window.addEventListener('beforeinstallprompt', (e) => {
+    console.log('beforeinstallprompt disparado');
     e.preventDefault();
     deferredPrompt = e;
-    document.getElementById('installPrompt').style.display = 'flex';
+    
+    // Mostrar el prompt de instalación
+    const installPrompt = document.getElementById('installPrompt');
+    if (installPrompt) {
+        installPrompt.style.display = 'flex';
+        console.log('Prompt de instalación mostrado');
+    } else {
+        console.error('Elemento installPrompt no encontrado');
+    }
 });
 
 // Función para instalar PWA
 async function installPWA() {
+    console.log('Función installPWA llamada');
     if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-            console.log('PWA instalada exitosamente');
+        console.log('Prompt de instalación disponible, procediendo...');
+        try {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log('Resultado de la instalación:', outcome);
+            if (outcome === 'accepted') {
+                console.log('PWA instalada exitosamente');
+            } else {
+                console.log('Instalación cancelada por el usuario');
+            }
+        } catch (error) {
+            console.error('Error durante la instalación:', error);
+        } finally {
+            deferredPrompt = null;
+            const installPrompt = document.getElementById('installPrompt');
+            if (installPrompt) {
+                installPrompt.style.display = 'none';
+            }
         }
-        deferredPrompt = null;
-        document.getElementById('installPrompt').style.display = 'none';
+    } else {
+        console.log('No hay prompt de instalación disponible');
     }
 }
 
 // Función para cerrar el prompt de instalación
 function dismissInstallPrompt() {
-    document.getElementById('installPrompt').style.display = 'none';
+    console.log('Cerrando prompt de instalación');
+    const installPrompt = document.getElementById('installPrompt');
+    if (installPrompt) {
+        installPrompt.style.display = 'none';
+    }
 }
 
 // Service Worker para PWA
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
+        console.log('Registrando Service Worker...');
+        
+        // Limpiar Service Workers antiguos si existen
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+            for (let registration of registrations) {
+                registration.unregister();
+                console.log('Service Worker antiguo eliminado');
+            }
+        });
+        
+        // Registrar nuevo Service Worker
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
             .then((registration) => {
-                console.log('SW registrado: ', registration);
+                console.log('SW registrado exitosamente: ', registration);
+                
+                // Verificar si hay actualizaciones
+                registration.addEventListener('updatefound', () => {
+                    console.log('Nueva versión del SW disponible');
+                });
+                
+                // Manejar errores del Service Worker
+                registration.addEventListener('error', (error) => {
+                    console.error('Error en el Service Worker:', error);
+                });
             })
             .catch((registrationError) => {
-                console.log('SW registro falló: ', registrationError);
+                console.error('SW registro falló: ', registrationError);
             });
     });
+} else {
+    console.log('Service Worker no soportado en este navegador');
 }
 
 // Detectar si la app está instalada
 window.addEventListener('appinstalled', () => {
-    console.log('PWA instalada');
-    document.getElementById('installPrompt').style.display = 'none';
+    console.log('PWA instalada exitosamente');
+    const installPrompt = document.getElementById('installPrompt');
+    if (installPrompt) {
+        installPrompt.style.display = 'none';
+    }
+});
+
+// Verificar si la app ya está instalada
+window.addEventListener('load', () => {
+    // Verificar si la app está en modo standalone (instalada)
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+        console.log('La app ya está instalada');
+        const installPrompt = document.getElementById('installPrompt');
+        if (installPrompt) {
+            installPrompt.style.display = 'none';
+        }
+    } else {
+        console.log('La app no está instalada');
+    }
+    
+    // Verificar si estamos en la URL correcta
+    if (window.location.pathname !== '/index.html' && 
+        window.location.pathname !== '/' &&
+        !window.location.pathname.includes('index.html')) {
+        console.log('Redirigiendo a la página principal...');
+        window.location.href = './index.html';
+    }
 });

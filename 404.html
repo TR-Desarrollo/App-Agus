@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada - App-Agus</title>
+    <meta name="description" content="Redirigiendo a App-Agus Dashboard">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(59, 130, 246, 0.3);
+            border-top: 5px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 2rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .redirect-text {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>404</h1>
+        <p>Página no encontrada</p>
+        <div class="spinner"></div>
+        <p class="redirect-text">Redirigiendo a App-Agus Dashboard...</p>
+    </div>
+
+    <script>
+        // Redirigir automáticamente después de 2 segundos
+        setTimeout(() => {
+            window.location.href = './index.html';
+        }, 2000);
+        
+        // También redirigir si se hace clic en cualquier lugar
+        document.addEventListener('click', () => {
+            window.location.href = './index.html';
+        });
+        
+        // Redirigir inmediatamente si es posible
+        if (window.location.pathname !== '/index.html' && 
+            window.location.pathname !== '/') {
+            window.location.href = './index.html';
+        }
+    </script>
+</body>
+</html>

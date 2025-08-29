@@ -4,10 +4,11 @@ Un dashboard moderno y responsive para gestión empresarial.
 
 ## 🎯 Características
 
-- **Dashboard con 3 secciones principales:**
+- **Dashboard con 4 secciones principales:**
   - 💰 **Presupuesto**: Gestión y control de presupuestos empresariales
   - 🏥 **A.R.T**: Administración de Riesgos del Trabajo
   - 🏨 **Sanatorio**: Gestión de servicios médicos y administración sanatorial
+  - 🏥 **IMO**: Sanatorio privado IMO
 
 - **Diseño moderno y responsive:**
   - Funciona en móviles y desktop

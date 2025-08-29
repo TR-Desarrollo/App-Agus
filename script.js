@@ -9,8 +9,11 @@ function openSection(section) {
             // Aquí puedes implementar la navegación a A.R.T
             break;
         case 'sanatorio':
-            alert('Accediendo a la sección: Sanatorio');
-            // Aquí puedes implementar la navegación a Sanatorio
+            window.location.href = 'Sanatorio/sanatorio.html';
+            break;
+        case 'imo':
+            alert('Accediendo a la sección: IMO');
+            // Aquí puedes implementar la navegación a IMO
             break;
         default:
             alert(`Accediendo a la sección: ${section.toUpperCase()}`);

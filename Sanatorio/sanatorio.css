@@ -1,0 +1,622 @@
+.sanatorio-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.sanatorio-logo {
+  max-width: 120px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 4px solid #fff;
+  background: #fff;
+  z-index: 2;
+  position: relative;
+}
+
+.sanatorio-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #7c1c2a;
+  z-index: 2;
+  position: relative;
+}
+
+.sanatorio-contacto {
+  text-align: center;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+  z-index: 2;
+  position: relative;
+}
+
+.sanatorio-contacto span {
+  display: block;
+  line-height: 1.4;
+}
+
+.sanatorio-section {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.form-section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #7c1c2a;
+}
+
+.sanatorio-form label {
+  font-weight: 500;
+}
+
+.sanatorio-form input[type="text"],
+.sanatorio-form input[type="email"],
+.sanatorio-form input[type="tel"],
+.sanatorio-form input[type="date"],
+.sanatorio-form input[type="number"],
+.sanatorio-form textarea {
+  background: #f8f9fa;
+  border-radius: 0.5rem;
+  border: 1px solid #dee2e6;
+}
+
+/* Estilos para el botón Volver al Dashboard */
+.btn-volver-dashboard {
+  background: linear-gradient(135deg, #6c757d, #495057);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-volver-dashboard:hover {
+  background: linear-gradient(135deg, #495057, #343a40);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+  color: white;
+}
+
+.btn-volver-dashboard:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(108, 117, 125, 0.3);
+}
+
+.btn-volver-dashboard i {
+  margin-right: 8px;
+  font-size: 1rem;
+}
+
+/* Estilos para la tabla */
+.table th {
+  background: #f8f9fa;
+  color: #7c1c2a;
+  font-weight: 600;
+  border-color: #dee2e6;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Estilos para inputs de la tabla */
+.table input {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.table input:focus {
+  border-color: #7c1c2a;
+  box-shadow: 0 0 0 0.2rem rgba(124, 28, 42, 0.25);
+}
+
+/* Estilos para el total */
+#totalGeneral {
+  background: #e8f5e8 !important;
+  color: #155724 !important;
+  font-weight: bold;
+  border: 2px solid #28a745;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sanatorio-header {
+    padding: 1rem;
+  }
+  
+  .sanatorio-section {
+    padding: 1.5rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+  
+  .btn-volver-dashboard {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .salto-movil {
+    display: block;
+  }
+}
+
+/* Estilos para impresión */
+@media print {
+  .btn-volver-dashboard,
+  .btn-outline-primary,
+  .btn-success,
+  .btn-primary {
+    display: none !important;
+  }
+  
+  .sanatorio-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  /* Configuración para una sola página */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  
+  .container.sanatorio-sheet {
+    padding: 10px !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  
+  .sanatorio-header {
+    margin-bottom: 15px !important;
+  }
+  
+  .sanatorio-logo {
+    max-width: 80px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .sanatorio-title {
+    font-size: 18px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .sanatorio-contacto {
+    font-size: 10px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .sanatorio-contacto span {
+    line-height: 1.1 !important;
+    margin-bottom: 2px !important;
+  }
+  
+  .sanatorio-section {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .form-section-title {
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  /* Optimizar tabla para impresión */
+  .table {
+    font-size: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .table th,
+  .table td {
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+  }
+  
+  .table input {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+    height: auto !important;
+  }
+  
+  /* Ocultar elementos innecesarios en impresión */
+  .mobile-cards {
+    display: none !important;
+  }
+  
+  .btn-agregar-mobile {
+    display: none !important;
+  }
+  
+  /* Asegurar que el resumen quepa */
+  .row {
+    margin: 0 !important;
+  }
+  
+  .col-md-6 {
+    padding: 0 !important;
+  }
+  
+  /* Forzar una sola página */
+  html, body {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  
+  .container.sanatorio-sheet {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+  }
+  
+  /* Evitar saltos de página */
+  * {
+    page-break-inside: avoid !important;
+    orphans: 0 !important;
+    widows: 0 !important;
+  }
+  
+  /* Configuración específica para el PDF preview */
+  #pdf-preview {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    background: #fff !important;
+  }
+  
+  #pdf-preview .sanatorio-header {
+    margin-bottom: 15px !important;
+  }
+  
+  #pdf-preview .sanatorio-section {
+    margin-bottom: 15px !important;
+  }
+  
+  #pdf-preview .table {
+    font-size: 10px !important;
+  }
+  
+  #pdf-preview .table th,
+  #pdf-preview .table td {
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+  }
+  
+  /* Optimizaciones adicionales para impresión */
+  .input-group-text {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+  
+  .form-control {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+    height: auto !important;
+    min-height: 20px !important;
+  }
+  
+  /* Reducir espaciado entre elementos */
+  .mb-3 {
+    margin-bottom: 10px !important;
+  }
+  
+  .mt-3 {
+    margin-top: 10px !important;
+  }
+  
+  .mt-4 {
+    margin-top: 15px !important;
+  }
+  
+  .py-5 {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+  
+  /* Asegurar que la tabla no se desborde */
+  .table-responsive {
+    overflow: visible !important;
+  }
+  
+  /* Optimizar el total general */
+  #totalGeneral {
+    font-size: 14px !important;
+    padding: 4px 8px !important;
+    height: auto !important;
+  }
+  
+  /* Configuración de página */
+  @page {
+    margin: 10mm !important;
+    size: A4 portrait !important;
+  }
+}
+
+/* ===== MEJORAS ESPECÍFICAS PARA MÓVILES ===== */
+
+/* Vista de tarjetas para móviles */
+@media (max-width: 768px) {
+  .table-responsive {
+    border: none;
+    box-shadow: none;
+  }
+  
+  .table {
+    display: none;
+  }
+  
+  /* Mostrar vista de tarjetas en móvil */
+  .mobile-cards {
+    display: block;
+  }
+  
+  .mobile-card {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .mobile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .mobile-card-title {
+    font-weight: 600;
+    color: #7c1c2a;
+    font-size: 0.9rem;
+  }
+  
+  .mobile-card-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .mobile-card-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .mobile-card-row label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+  }
+  
+  .mobile-card-row input {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+  
+  .mobile-card-subtotal {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: #28a745;
+    border: 1px solid #dee2e6;
+  }
+  
+  .mobile-card-subtotal label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+  }
+  
+  .mobile-card-subtotal input {
+    background: transparent;
+    border: none;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #28a745;
+    font-weight: bold;
+  }
+  
+  /* Botón eliminar más visible en móvil */
+  .btn-eliminar-mobile {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+  
+  .btn-eliminar-mobile:hover {
+    background: #c82333;
+  }
+  
+  /* Botón agregar más prominente en móvil */
+  .btn-agregar-mobile {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-agregar-mobile:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+  }
+  
+  /* Total general más visible en móvil */
+  .total-mobile {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    text-align: center;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  }
+  
+  .total-mobile label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+  }
+  
+  .total-mobile input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+  }
+  
+  .total-mobile input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* Ocultar vista de tarjetas en desktop */
+@media (min-width: 769px) {
+  .mobile-cards {
+    display: none;
+  }
+  
+  .table-responsive {
+    display: block;
+  }
+}
+
+/* Mejoras para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sanatorio-section {
+    padding: 1.5rem;
+  }
+  
+  .table input {
+    font-size: 0.85rem;
+    padding: 0.4rem;
+  }
+  
+  .table th {
+    font-size: 0.9rem;
+  }
+}
+
+/* Estilos específicos para la vista optimizada de impresión */
+.print-optimized {
+  background: #fff;
+  padding: 20px;
+  max-width: 100%;
+}
+
+.print-optimized .sanatorio-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.print-optimized .sanatorio-logo {
+  max-width: 80px;
+  margin-bottom: 10px;
+}
+
+.print-optimized .sanatorio-title {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #7c1c2a;
+}
+
+.print-optimized .sanatorio-contacto {
+  font-size: 10px;
+  margin-bottom: 15px;
+}
+
+.print-optimized .sanatorio-contacto span {
+  display: block;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.print-optimized .sanatorio-section {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.print-optimized .form-section-title {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #7c1c2a;
+  font-weight: 600;
+}
+
+.print-optimized .table {
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.print-optimized .table th,
+.print-optimized .table td {
+  padding: 4px 6px;
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+.print-optimized .table th {
+  background: #f8f9fa;
+  color: #7c1c2a;
+  font-weight: 600;
+}
+
+.print-optimized h4 {
+  font-size: 16px;
+  margin: 0;
+  color: #28a745;
+}

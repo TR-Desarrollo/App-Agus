@@ -1,20 +1,21 @@
-const CACHE_NAME = 'app-agus-v2';
+const CACHE_NAME = 'app-agus-github-v1';
+const BASE_PATH = '/App-Agus/';
 const urlsToCache = [
-  './',
-  './index.html',
-  './404.html',
-  './styles.css',
-  './script.js',
-  './LogoCaballo.jpg',
-  './manifest.json',
-  './Presupuesto/presupuesto.html',
-  './Presupuesto/presupuesto.css',
-  './Presupuesto/presupuesto.js'
+  BASE_PATH,
+  BASE_PATH + 'index.html',
+  BASE_PATH + '404.html',
+  BASE_PATH + 'styles.css',
+  BASE_PATH + 'script.js',
+  BASE_PATH + 'LogoCaballo.jpg',
+  BASE_PATH + 'manifest.json',
+  BASE_PATH + 'Presupuesto/presupuesto.html',
+  BASE_PATH + 'Presupuesto/presupuesto.css',
+  BASE_PATH + 'Presupuesto/presupuesto.js'
 ];
 
 // Instalación del Service Worker
 self.addEventListener('install', (event) => {
-  console.log('Service Worker instalando...');
+  console.log('Service Worker instalando para GitHub Pages...');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
@@ -23,6 +24,8 @@ self.addEventListener('install', (event) => {
       })
       .catch((error) => {
         console.error('Error al cachear archivos:', error);
+        // Continuar incluso si falla el cacheo
+        return Promise.resolve();
       })
   );
 });
@@ -54,7 +57,13 @@ self.addEventListener('fetch', (event) => {
   // Evitar interceptar peticiones a APIs externas
   if (event.request.url.includes('cdnjs.cloudflare.com') || 
       event.request.url.includes('fonts.googleapis.com') ||
-      event.request.url.includes('github.com')) {
+      event.request.url.includes('github.com') ||
+      event.request.url.includes('githubusercontent.com')) {
+    return;
+  }
+
+  // Solo interceptar peticiones a nuestro dominio
+  if (!event.request.url.includes('tr-desarrollo.github.io')) {
     return;
   }
 
@@ -75,11 +84,8 @@ self.addEventListener('fetch', (event) => {
               return response;
             }
 
-            // Solo cachear archivos locales
-            if (event.request.url.startsWith(self.location.origin) || 
-                event.request.url.startsWith('./') ||
-                event.request.url.startsWith('http://localhost')) {
-              
+            // Solo cachear archivos de nuestro dominio
+            if (event.request.url.includes('tr-desarrollo.github.io/App-Agus')) {
               // Clonar la respuesta para poder almacenarla en cache
               const responseToCache = response.clone();
 
@@ -101,7 +107,7 @@ self.addEventListener('fetch', (event) => {
             // Si falla la red, mostrar página offline solo para documentos
             if (event.request.destination === 'document') {
               console.log('Redirigiendo a página offline');
-              return caches.match('./index.html');
+              return caches.match(BASE_PATH + 'index.html');
             }
           });
       })

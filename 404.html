@@ -48,6 +48,22 @@
             font-size: 1rem;
             color: #94a3b8;
         }
+        .manual-link {
+            margin-top: 2rem;
+        }
+        .manual-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .manual-link a:hover {
+            background: #3b82f6;
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -56,23 +72,26 @@
         <p>Página no encontrada</p>
         <div class="spinner"></div>
         <p class="redirect-text">Redirigiendo a App-Agus Dashboard...</p>
+        <div class="manual-link">
+            <a href="/App-Agus/index.html">Ir manualmente al Dashboard</a>
+        </div>
     </div>
 
     <script>
-        // Redirigir automáticamente después de 2 segundos
+        // Redirigir automáticamente después de 3 segundos
         setTimeout(() => {
-            window.location.href = './index.html';
-        }, 2000);
+            window.location.href = '/App-Agus/index.html';
+        }, 3000);
         
         // También redirigir si se hace clic en cualquier lugar
         document.addEventListener('click', () => {
-            window.location.href = './index.html';
+            window.location.href = '/App-Agus/index.html';
         });
         
         // Redirigir inmediatamente si es posible
-        if (window.location.pathname !== '/index.html' && 
-            window.location.pathname !== '/') {
-            window.location.href = './index.html';
+        if (window.location.pathname !== '/App-Agus/index.html' && 
+            window.location.pathname !== '/App-Agus/') {
+            window.location.href = '/App-Agus/index.html';
         }
     </script>
 </body>

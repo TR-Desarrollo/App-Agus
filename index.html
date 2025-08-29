@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App-Agus</title>
+    <meta name="description" content="Dashboard PWA para gestión de Presupuesto, A.R.T y Sanatorio">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="LogoCaballo.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>App-Agus</h1>
+        <img src="LogoCaballo.jpg" alt="Logo Caballo" class="logo">
+    </header>
+
+    <main class="container">
+        <div class="dashboard-grid">
+            <div class="card" onclick="openSection('presupuesto')">
+                <div class="card-icon">💰</div>
+                <h2>Presupuesto</h2>
+                <p>Gestión de presupuestos Remises Bruno.</p>
+                <button class="card-button">Acceder</button>
+            </div>
+
+            <div class="card" onclick="openSection('art')">
+                <div class="card-icon">🏥</div>
+                <h2>A.R.T</h2>
+                <p>Gestión de A.R.T (Proximamente).</p>
+                <button class="card-button">Acceder</button>
+            </div>
+
+            <div class="card" onclick="openSection('sanatorio')">
+                <div class="card-icon">🏨</div>
+                <h2>Sanatorio</h2>
+                <p>Detalles RC-Onco y BBP (Proximamente).</p>
+                <button class="card-button">Acceder</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="install-prompt" id="installPrompt">
+        <span>Instalar como aplicación</span>
+        <button onclick="installPWA()">Instalar</button>
+        <button onclick="dismissInstallPrompt()">Cerrar</button>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 App-Agus Dashboard. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

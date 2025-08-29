@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Presupuesto – Remises Bruno</title>
+    <meta
+      content="Presupuesto de viaje para clientes de Remises Bruno"
+      name="description"
+    />
+    <link
+      rel="icon"
+      type="image/jpeg"
+      sizes="32x32"
+      href="Logo.jpg"
+    />
+    
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Vendor CSS Files -->
+    <link
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+
+         <link rel="stylesheet" href="presupuesto.css">
+  </head>
+     <body style="background: #f4f6fa">
+     <div class="container presupuesto-sheet py-5">
+      <div class="presupuesto-header">
+        <div class="position-relative mb-3">
+                     <button 
+             type="button" 
+             class="btn btn-volver-dashboard position-absolute"
+             onclick="volverAlDashboard()"
+             style="top: 0; right: 0; z-index: 10;"
+           >
+             <i class="bi bi-arrow-left"></i> Volver
+           </button>
+          <div class="text-center">
+            <img src="Logo.jpg" alt="Remises Bruno" class="presupuesto-logo" />
+          </div>
+        </div>
+        <div class="presupuesto-title">
+          Presupuesto <span class="salto-movil">Remises Bruno</span>
+        </div>
+        <div class="presupuesto-contacto">
+          <span>Avenida Sarmiento 271, Chivilcoy</span>
+          <span>6620, Buenos Aires</span>
+          <span>Cuit: 20-36996946-4 / 20-16301412-3 / 27-33210467-0</span>
+          <span>Tel: 2346-433000 &nbsp;|&nbsp; Tel: 2346-427637</span>
+          <span>E-mail: remisesbrunochivilcoy@gmail.com</span>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="col-md-4">
+            <label for="fechaPresupuesto" class="form-label"
+              >Fecha del presupuesto</label
+            >
+            <input
+              type="date"
+              class="form-control"
+              id="fechaPresupuesto"
+              required
+            />
+          </div>
+        </div>
+      </div>
+      <!-- Wizard Progress (actualizar a 4 pasos) -->
+      <div class="wizard-progress mb-4">
+        <div class="progress" style="height: 8px">
+          <div
+            class="progress-bar"
+            id="wizardBar"
+            role="progressbar"
+            style="width: 25%"
+          ></div>
+        </div>
+        <div class="d-flex justify-content-between mt-1 small">
+          <span>Paso 1</span><span>Paso 2</span><span>Paso 3</span
+          ><span>Vista previa</span>
+        </div>
+      </div>
+      <form class="presupuesto-form">
+        <!-- Paso 1: Cliente -->
+        <div id="paso1">
+          <div class="presupuesto-section">
+            <div class="form-section-title">Cliente</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombre" class="form-label"
+                  >Nombre y Apellido / Razón Social</label
+                >
+                <input type="text" class="form-control" id="nombre" required />
+              </div>
+              <div class="col-md-3">
+                <label for="dni" class="form-label">DNI / CUIT</label>
+                <input type="text" class="form-control" id="dni" required />
+              </div>
+              <div class="col-md-3">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" id="telefono" required />
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email (opcional)</label>
+                <input type="email" class="form-control" id="email" />
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="siguientePaso(2)"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+        <!-- Paso 2: Tipo de viaje -->
+        <div id="paso2" style="display: none">
+          <div class="presupuesto-section">
+            <div class="form-section-title">
+              ¿Es un solo viaje o varios viajes?
+            </div>
+            <div class="mb-3">
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tipoViaje"
+                  id="viajeUnico"
+                  value="unico"
+                  checked
+                />
+                <label class="form-check-label" for="viajeUnico"
+                  >Un solo viaje</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tipoViaje"
+                  id="viajeVarios"
+                  value="varios"
+                />
+                <label class="form-check-label" for="viajeVarios"
+                  >Varios viajes</label
+                >
+              </div>
+            </div>
+            <div id="formViajeUnico">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="fechaUnico" class="form-label"
+                    >Fecha del viaje</label
+                  >
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="fechaUnico"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="origenUnico" class="form-label">Origen</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="origenUnico"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="destinoUnico" class="form-label">Destino</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="destinoUnico"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="horaUnico" class="form-label"
+                    >Horario estimado de salida</label
+                  >
+                  <input
+                    type="time"
+                    class="form-control"
+                    id="horaUnico"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">¿Incluye espera?</label><br />
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="esperaUnico"
+                      id="esperaUnicoNo"
+                      value="No"
+                      checked
+                    />
+                    <label class="form-check-label" for="esperaUnicoNo"
+                      >No</label
+                    >
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="esperaUnico"
+                      id="esperaUnicoSi"
+                      value="Sí"
+                    />
+                    <label class="form-check-label" for="esperaUnicoSi"
+                      >Sí</label
+                    >
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">¿Incluye peajes?</label><br />
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="peajesUnico"
+                      id="peajesUnicoNo"
+                      value="No"
+                      checked
+                    />
+                    <label class="form-check-label" for="peajesUnicoNo"
+                      >No</label
+                    >
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="peajesUnico"
+                      id="peajesUnicoSi"
+                      value="Sí"
+                    />
+                    <label class="form-check-label" for="peajesUnicoSi"
+                      >Sí</label
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="formViajeVarios" style="display: none">
+              <div class="table-responsive mt-3">
+                <table class="table align-middle" id="tabla-viajes">
+                  <thead>
+                    <tr>
+                      <th>Origen</th>
+                      <th>Destino</th>
+                      <th>Horario</th>
+                      <th>Días</th>
+                      <th>Espera</th>
+                      <th>Peajes</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="origen[]"
+                          required
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="destino[]"
+                          required
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="time"
+                          class="form-control"
+                          name="hora[]"
+                          required
+                        />
+                      </td>
+                      <td>
+                        <div class="d-flex flex-wrap gap-1">
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Lunes"
+                            />
+                            Lu</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Martes"
+                            />
+                            Ma</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Miércoles"
+                            />
+                            Mi</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Jueves"
+                            />
+                            Ju</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Viernes"
+                            />
+                            Vi</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Sábado"
+                            />
+                            Sa</label
+                          >
+                          <label class="form-check-label"
+                            ><input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="dias0[]"
+                              value="Domingo"
+                            />
+                            Do</label
+                          >
+                        </div>
+                      </td>
+                      <td>
+                        <div class="form-check form-check-inline">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="espera0"
+                            value="No"
+                            checked
+                          />
+                          <label class="form-check-label">No</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="espera0"
+                            value="Sí"
+                          />
+                          <label class="form-check-label">Sí</label>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="form-check form-check-inline">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="peajes0"
+                            value="No"
+                            checked
+                          />
+                          <label class="form-check-label">No</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="peajes0"
+                            value="Sí"
+                          />
+                          <label class="form-check-label">Sí</label>
+                        </div>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          class="btn btn-danger btn-sm"
+                          onclick="eliminarViaje(this)"
+                          title="Eliminar viaje"
+                          style="display: none"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                onclick="agregarViaje()"
+              >
+                <i class="bi bi-plus-circle"></i> Agregar viaje
+              </button>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="siguientePaso(1)"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="siguientePaso(3)"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+        <!-- Paso 3: Costos -->
+        <div id="paso3" style="display: none">
+          <div class="presupuesto-section">
+            <div class="form-section-title">💲 Costo del servicio</div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="tarifaBase" class="form-label">Tarifa base</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="tarifaBase" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="horasEspera" class="form-label"
+                  >Horas de espera</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="horasEspera" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="peajesCosto" class="form-label">Peajes</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="peajesCosto" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="otrosCargos" class="form-label">Otros cargos</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="otrosCargos" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="total" class="form-label">✅ Total estimado</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="total" readonly />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="siguientePaso(2)"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="siguientePaso(4)"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+        <!-- Paso 4: Vista previa editable -->
+        <div id="paso4" style="display: none">
+          <div class="presupuesto-section">
+            <div class="form-section-title">Cliente</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombre4" class="form-label"
+                  >Nombre y Apellido / Razón Social</label
+                >
+                <input type="text" class="form-control" id="nombre4" required />
+              </div>
+              <div class="col-md-3">
+                <label for="dni4" class="form-label">DNI / CUIT</label>
+                <input type="text" class="form-control" id="dni4" required />
+              </div>
+              <div class="col-md-3">
+                <label for="telefono4" class="form-label">Teléfono</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefono4"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="email4" class="form-label">Email (opcional)</label>
+                <input type="email" class="form-control" id="email4" />
+              </div>
+              <div class="col-md-6">
+                <label for="fechaPresupuesto4" class="form-label">Fecha del presupuesto</label>
+                <input type="date" class="form-control" id="fechaPresupuesto4" required />
+              </div>
+            </div>
+          </div>
+          <div class="presupuesto-section">
+            <div class="form-section-title">Detalle del viaje/s</div>
+            <div class="mb-3 tipo-viaje-radios">
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tipoViaje4"
+                  id="viajeUnico4"
+                  value="unico"
+                  checked
+                />
+                <label class="form-check-label" for="viajeUnico4"
+                  >Un solo viaje</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tipoViaje4"
+                  id="viajeVarios4"
+                  value="varios"
+                />
+                <label class="form-check-label" for="viajeVarios4"
+                  >Varios viajes</label
+                >
+              </div>
+            </div>
+            <div id="formViajeUnico4">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="fechaUnico4" class="form-label"
+                    >Fecha del viaje</label
+                  >
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="fechaUnico4"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="origenUnico4" class="form-label">Origen</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="origenUnico4"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="destinoUnico4" class="form-label">Destino</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="destinoUnico4"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="horaUnico4" class="form-label"
+                    >Horario estimado de salida</label
+                  >
+                  <input
+                    type="time"
+                    class="form-control"
+                    id="horaUnico4"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">¿Incluye espera?</label><br />
+                  <span id="esperaUnico4Texto"></span>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">¿Incluye peajes?</label><br />
+                  <span id="peajesUnico4Texto"></span>
+                </div>
+              </div>
+            </div>
+            <div id="formViajeVarios4" style="display: none">
+              <div class="table-responsive mt-3">
+                <table
+                  class="table table-sm align-middle table-bordered"
+                  id="tabla-viajes4-preview"
+                >
+                  <thead>
+                    <tr>
+                      <th>Origen</th>
+                      <th>Destino</th>
+                      <th>Horario</th>
+                      <th>Días</th>
+                      <th>Espera</th>
+                      <th>Peajes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Las filas se llenan dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="presupuesto-section">
+            <div class="form-section-title">💲 Costo del servicio</div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="tarifaBase4" class="form-label">Tarifa base</label>
+                <div class="input-group align-items-center">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="tarifaBase4" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="horasEspera4" class="form-label"
+                  >Horas de espera</label
+                >
+                <div class="input-group align-items-center">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="horasEspera4" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="peajesCosto4" class="form-label">Peajes</label>
+                <div class="input-group align-items-center">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="peajesCosto4" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="otrosCargos4" class="form-label"
+                  >Otros cargos</label
+                >
+                <div class="input-group align-items-center">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="otrosCargos4" />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="total4" class="form-label">✅ Total estimado</label>
+                <div class="input-group align-items-center">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="total4"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="presupuesto-section text-center"
+            style="
+              margin-top: 2rem;
+              font-size: 1.1rem;
+              color: #7c1c2a;
+              border: 1px dashed #7c1c2a;
+              background: #fff8f8;
+            "
+          >
+            <strong
+              >Este presupuesto tiene una validez de 7 días.<br />Los precios
+              pueden variar sin previo aviso.</strong
+            >
+          </div>
+          <div class="d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="siguientePaso(3)"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              class="btn btn-success btn-lg"
+              onclick="imprimirVistaPrevia()"
+            >
+              Generar PDF
+            </button>
+
+
+          </div>
+        </div>
+      </form>
+      <!-- Agregar una sección oculta para el PDF -->
+      <div id="pdf-preview" style="display: none">
+        <div class="presupuesto-header">
+          <img src="Logo.jpg" alt="Remises Bruno" class="presupuesto-logo" />
+          <div class="presupuesto-title">Presupuesto – Remises Bruno</div>
+          <div class="presupuesto-contacto">
+            <span id="pdf-direccion">Avenida Sarmiento 271, Chivilcoy</span>
+            <span id="pdf-localidad">6620, Buenos Aires</span>
+            <span id="pdf-cuit"
+              >Cuit: 20-36996946-4 / 20-16301412-3 / 27-33210467-0</span
+            >
+            <span id="pdf-tel">Tel: 2346-433000 | Tel: 2346-427637</span>
+            <span id="pdf-mail">E-mail: remisesbrunochivilcoy@gmail.com</span>
+          </div>
+        </div>
+        <div class="presupuesto-section">
+          <div class="form-section-title">Datos del cliente</div>
+          <div><b>Nombre:</b> <span id="pdf-nombre"></span></div>
+          <div><b>DNI/CUIT:</b> <span id="pdf-dni"></span></div>
+          <div><b>Teléfono:</b> <span id="pdf-telefono"></span></div>
+          <div><b>Email:</b> <span id="pdf-email"></span></div>
+          <div>
+            <b>Fecha del presupuesto:</b>
+            <span id="pdf-fechaPresupuesto"></span>
+          </div>
+        </div>
+        <div class="presupuesto-section">
+          <div class="form-section-title">Detalles del viaje</div>
+          <div id="pdf-viaje-unico" style="display: none">
+            <div><b>Fecha:</b> <span id="pdf-fechaUnico"></span></div>
+            <div><b>Origen:</b> <span id="pdf-origenUnico"></span></div>
+            <div><b>Destino:</b> <span id="pdf-destinoUnico"></span></div>
+            <div><b>Horario:</b> <span id="pdf-horaUnico"></span></div>
+            <div><b>Incluye espera:</b> <span id="pdf-esperaUnico"></span></div>
+            <div><b>Incluye peajes:</b> <span id="pdf-peajesUnico"></span></div>
+          </div>
+          <div id="pdf-viaje-varios" style="display: none">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Origen</th>
+                  <th>Destino</th>
+                  <th>Horario</th>
+                  <th>Días</th>
+                  <th>Espera</th>
+                  <th>Peajes</th>
+                </tr>
+              </thead>
+              <tbody id="pdf-viajes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="presupuesto-section">
+          <div class="form-section-title">Costos</div>
+          <div><b>Tarifa base:</b> $<span id="pdf-tarifaBase"></span></div>
+          <div><b>Horas de espera:</b> $<span id="pdf-horasEspera"></span></div>
+          <div><b>Peajes:</b> $<span id="pdf-peajesCosto"></span></div>
+          <div><b>Otros cargos:</b> $<span id="pdf-otrosCargos"></span></div>
+          <div><b>Total estimado:</b> $<span id="pdf-total"></span></div>
+        </div>
+      </div>
+             <script src="presupuesto.js"></script>
+      
+      
+    </div>
+
+         <!-- Incluir html2pdf.js antes del cierre de body -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  </body>
+</html>
